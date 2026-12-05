@@ -1,0 +1,4 @@
+main { max-width: 480px; margin: 24px auto; font-family: system-ui, sans-serif; }
+li.done span { text-decoration: line-through; opacity: 0.6; }
+li span { cursor: pointer; }
+.warn { color: #c62828; margin-left: 8px; }
