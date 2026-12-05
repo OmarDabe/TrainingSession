@@ -1,4 +1,9 @@
 main { max-width: 480px; margin: 24px auto; font-family: system-ui, sans-serif; }
+form { display: grid; gap: 6px; margin-bottom: 16px; }
+input { padding: 8px; border: 1px solid #bbb; border-radius: 6px; }
+/* Angular adds these classes automatically: ng-valid, ng-invalid, ng-touched, ng-dirty ... */
+input.ng-invalid.ng-touched { border-color: #c62828; }
+button:disabled { cursor: not-allowed; }
 li.done span { text-decoration: line-through; opacity: 0.6; }
 li span { cursor: pointer; }
-.warn { color: #c62828; margin-left: 8px; }
+.error { color: #c62828; }

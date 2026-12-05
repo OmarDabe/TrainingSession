@@ -1,16 +1,18 @@
 import { Component } from '@angular/core';
-import { AddTask } from './add-task';
 import { PrivateCounter, SharedCounter } from './scope-demo';
+import { ReactiveForm } from './reactive-form';
 import { Stats } from './stats';
 import { TaskList } from './task-list';
+import { TemplateForm } from './template-form';
 
 @Component({
   selector: 'app-root',
-  imports: [AddTask, TaskList, Stats, SharedCounter, PrivateCounter],
+  imports: [TemplateForm, ReactiveForm, TaskList, Stats, SharedCounter, PrivateCounter],
   template: `
     <main>
-      <h1>Day 16: Services and DI</h1>
-      <app-add-task />
+      <h1>Day 16 + 17: Services, DI and Forms</h1>
+      <app-template-form />
+      <app-reactive-form />
       <app-task-list />
       <app-stats />
 

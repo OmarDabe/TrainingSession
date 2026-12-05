@@ -8,7 +8,7 @@ import { TaskStore } from './task-store';
     <ul>
       @for (t of store.tasks(); track t.id) {
         <li [class.done]="t.done">
-          <span (click)="store.toggle(t.id)">{{ t.title }}</span>
+          <span (click)="store.toggle(t.id)"><strong>{{ t.course }}</strong>: {{ t.title }}</span>
           <button (click)="store.remove(t.id)">x</button>
         </li>
       } @empty {
