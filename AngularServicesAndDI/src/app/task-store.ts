@@ -15,13 +15,15 @@ export class TaskStore {
   readonly doneCount = computed(() => this._tasks().filter((t) => t.done).length);
   readonly isFull = computed(() => this._tasks().length >= this.max);
 
-  add(title: string): void {
+  // Returns true if the task was added, so a form knows whether to reset itself.
+  add(course: string, title: string): boolean {
     if (this.isFull()) {
       this.logger.log('Add blocked: limit reached');
-      return;
+      return false;
     }
-    this._tasks.update((list) => [...list, { id: this.nextId++, title, done: false }]);
-    this.logger.log(`Added "${title}"`);
+    this._tasks.update((list) => [...list, { id: this.nextId++, course, title, done: false }]);
+    this.logger.log(`Added "${title}" (${course})`);
+    return true;
   }
 
   toggle(id: number): void {
